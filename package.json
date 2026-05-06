@@ -1,0 +1,13 @@
+{
+  "name": "velix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Velix private realtime chat prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velix</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="authScreen" class="auth-screen">
+      <section class="auth-panel" aria-labelledby="authTitle">
+        <div class="brand-mark">V</div>
+        <h1 id="authTitle">Velix</h1>
+        <p>Private chats, calls, and presence controls stored on this device.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button id="loginTab" class="tab active" type="button">Login</button>
+          <button id="signupTab" class="tab" type="button">Sign up</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <label>
+            Username
+            <input id="usernameInput" autocomplete="username" minlength="3" required placeholder="khushi" />
+          </label>
+          <label>
+            Passcode
+            <input id="passwordInput" autocomplete="current-password" type="password" minlength="4" required placeholder="4+ characters" />
+          </label>
+          <button id="authSubmit" class="primary-btn" type="submit">Login to Velix</button>
+          <p id="authMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <main id="appScreen" class="app-shell hidden">
+      <aside class="sidebar" aria-label="Velix chats">
+        <header class="sidebar-header">
+          <div>
+            <p class="eyebrow">Velix</p>
+            <h2 id="currentUserName">Private Space</h2>
+          </div>
+          <button id="themeToggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">Dark</button>
+        </header>
+
+        <section class="profile-strip">
+          <div class="avatar" id="profileAvatar">V</div>
+          <div>
+            <strong id="profileName">You</strong>
+            <span id="profileStatus">Online</span>
+          </div>
+        </section>
+
+        <label class="search-box">
+          <span>Search</span>
+          <input id="searchInput" placeholder="Find chats" />
+        </label>
+
+        <form id="newChatForm" class="new-chat-form">
+          <label>
+            New chat
+            <input id="newChatInput" autocomplete="off" placeholder="Enter username" />
+          </label>
+          <button class="primary-btn" type="submit">Start</button>
+          <p id="newChatMessage" class="form-message" role="status"></p>
+        </form>
+
+        <nav id="chatList" class="chat-list" aria-label="Conversations"></nav>
+      </aside>
+
+      <section class="chat-pane" aria-label="Chat">
+        <header class="chat-header">
+          <div class="contact-title">
+            <div class="avatar contact-avatar" id="contactAvatar">A</div>
+            <div>
+              <h2 id="contactName">Aarav</h2>
+              <p id="contactStatus">Online</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="notifyBtn" class="icon-btn" type="button" title="Notifications" aria-label="Notifications">Notify</button>
+            <button id="audioCallBtn" class="icon-btn" type="button" title="Audio call" aria-label="Audio call">Audio</button>
+            <button id="videoCallBtn" class="icon-btn" type="button" title="Video call" aria-label="Video call">Video</button>
+            <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">Settings</button>
+          </div>
+        </header>
+
+        <div id="messageArea" class="message-area" aria-live="polite"></div>
+
+        <form id="messageForm" class="composer">
+          <button id="attachBtn" class="icon-btn" type="button" title="Attach" aria-label="Attach">+</button>
+          <input id="messageInput" autocomplete="off" placeholder="Type a private message" required />
+          <button class="send-btn" type="submit">Send</button>
+        </form>
+      </section>
+
+      <div id="settingsOverlay" class="settings-overlay hidden"></div>
+
+      <aside id="settingsPanel" class="settings-panel hidden" aria-label="Settings" aria-modal="true">
+        <header>
+          <h2>Settings</h2>
+          <button id="closeSettings" class="icon-btn" type="button" title="Close settings" aria-label="Close settings">x</button>
+        </header>
+
+        <label class="setting-row">
+          <span>
+            <strong>Show online status</strong>
+            <small>Turn off when you do not want others to see you online.</small>
+          </span>
+          <input id="presenceToggle" type="checkbox" checked />
+        </label>
+
+        <label class="setting-row">
+          <span>
+            <strong>Desktop notifications</strong>
+            <small>Velix can alert you for new messages on this browser.</small>
+          </span>
+          <input id="notificationToggle" type="checkbox" />
+        </label>
+
+        <label class="setting-row">
+          <span>
+            <strong>Light mode</strong>
+            <small>Switch between dark and light themes.</small>
+          </span>
+          <input id="lightModeToggle" type="checkbox" />
+        </label>
+
+        <div class="privacy-card">
+          <strong>Privacy mode</strong>
+          <p>This prototype stores accounts, settings, and chats only in this browser. Clearing browser storage removes Velix data.</p>
+        </div>
+
+        <button id="logoutBtn" class="danger-btn" type="button">Logout</button>
+      </aside>
+    </main>
+
+    <dialog id="callDialog" class="call-dialog">
+      <div class="call-window">
+        <header>
+          <div>
+            <p id="callMode">Video call</p>
+            <h2 id="callContact">Aarav</h2>
+          </div>
+          <button id="endCallBtn" class="end-call-btn" type="button">End</button>
+        </header>
+        <div class="video-stage">
+          <video id="localVideo" autoplay muted playsinline></video>
+          <div id="audioFallback" class="audio-fallback hidden">
+            <div class="pulse-avatar">V</div>
+            <p>Audio call active</p>
+          </div>
+        </div>
+        <div class="call-controls">
+          <button id="muteBtn" class="icon-btn" type="button">Mic on</button>
+          <button id="cameraBtn" class="icon-btn" type="button">Camera on</button>
+        </div>
+        <p id="callMessage" class="call-message"></p>
+      </div>
+    </dialog>
+
+    <script src="/node_modules/socket.io/client-dist/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
